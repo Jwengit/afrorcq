@@ -367,19 +367,19 @@
 					<h3
 						class="mb-6 text-2xl font-semibold text-gray-900 md:flex md:min-h-16 md:items-center md:justify-center md:text-lg lg:text-2xl"
 					>
-						Utah &harr; California
+						Provo &harr; Rexburg
 					</h3>
 					<div class="flex justify-center gap-3">
 						<button
 							type="button"
-							on:click={() => handlePublishClick('Utah', 'California')}
+							on:click={() => handlePublishClick('Provo', 'Rexburg')}
 							class="cursor-pointer rounded-lg border border-gray-300 bg-white px-6 py-3 text-center font-bold text-gray-900 transition hover:bg-gray-100 md:px-2 lg:px-6"
 						>
 							Post
 						</button>
 						<button
 							type="button"
-							on:click={() => handlePopularRideSearch('Utah', 'California')}
+							on:click={() => handlePopularRideSearch('Provo', 'Rexburg')}
 							class="rounded-lg px-6 py-3 text-center font-bold text-white transition hover:opacity-90 md:px-2 lg:px-6"
 							style="background-color: #00B050;"
 						>
@@ -394,19 +394,19 @@
 					<h3
 						class="mb-6 text-2xl font-semibold text-gray-900 md:flex md:min-h-16 md:items-center md:justify-center md:text-lg lg:text-2xl"
 					>
-						Utah &harr; Nevada
+						Salt Lake City &harr; Rexburg
 					</h3>
 					<div class="flex justify-center gap-3">
 						<button
 							type="button"
-							on:click={() => handlePublishClick('Utah', 'Nevada')}
+							on:click={() => handlePublishClick('Salt Lake City', 'Rexburg')}
 							class="cursor-pointer rounded-lg border border-gray-300 bg-white px-6 py-3 text-center font-bold text-gray-900 transition hover:bg-gray-100 md:px-2 lg:px-6"
 						>
 							Post
 						</button>
 						<button
 							type="button"
-							on:click={() => handlePopularRideSearch('Utah', 'Nevada')}
+							on:click={() => handlePopularRideSearch('Salt Lake City', 'Rexburg')}
 							class="rounded-lg px-6 py-3 text-center font-bold text-white transition hover:opacity-90 md:px-2 lg:px-6"
 							style="background-color: #00B050;"
 						>

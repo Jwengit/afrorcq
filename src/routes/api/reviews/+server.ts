@@ -1,7 +1,11 @@
 import { json, type RequestHandler } from '@sveltejs/kit';
 import { createClient } from '@supabase/supabase-js';
 import { env } from '$env/dynamic/private';
-import { resolveMemberStatus, canUseVerifiedFeatures } from '$lib/membershipAccess';
+import {
+	resolveMemberStatus,
+	canUseVerifiedFeatures,
+	VERIFIED_ONLY_MESSAGE
+} from '$lib/membershipAccess';
 import { sendAdminTaskAlertEmail } from '$lib/email';
 
 const supabaseUrl = import.meta.env.VITE_PUBLIC_SUPABASE_URL || '';
@@ -74,7 +78,7 @@ const supabase = getAuthedClient(token);
 const requesterStatus = await getUserMemberStatus(supabase, user.id);
 if (!canUseVerifiedFeatures(requesterStatus)) {
 return json(
-{ error: 'This feature is available for verified members only. Upgrade your plan to unlock full access.' },
+{ error: VERIFIED_ONLY_MESSAGE },
 { status: 403 }
 );
 }
@@ -260,11 +264,48 @@ if (!userId) {
 return json({ error: 'Missing user_id parameter' }, { status: 400 });
 }
 
+const token = getTokenFromRequest(request);
+if (!token) {
+return json({ error: 'Unauthorized' }, { status: 401 });
+}
+
+const authClient = createClient(supabaseUrl, supabaseKey);
+const {
+data: { user },
+error: userError
+} = await authClient.auth.getUser(token);
+if (userError || !user) {
+return json({ error: 'Unauthorized' }, { status: 401 });
+}
+
 const serviceRoleKey = env.SUPABASE_SERVICE_ROLE_KEY;
 if (!serviceRoleKey) {
 return json({ error: 'Review service is not configured.' }, { status: 500 });
 }
 const client = createClient(supabaseUrl, serviceRoleKey);
+
+const { data: requesterProfile, error: requesterProfileError } = await client
+.from('profiles')
+.select('status, is_verified, membership_paid, membership_expires_at')
+.eq('id', user.id)
+.maybeSingle();
+
+if (requesterProfileError) {
+return json({ error: requesterProfileError.message }, { status: 500 });
+}
+
+const requesterStatus = resolveMemberStatus({
+status: requesterProfile?.status,
+isVerified: requesterProfile?.is_verified,
+membershipPaid: requesterProfile?.membership_paid,
+membershipExpiresAt: requesterProfile?.membership_expires_at
+});
+if (!canUseVerifiedFeatures(requesterStatus)) {
+return json(
+{ error: VERIFIED_ONLY_MESSAGE },
+{ status: 403 }
+);
+}
 
 const { data: reviews, error } = await client
 .from('reviews')
