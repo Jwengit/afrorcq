@@ -515,10 +515,11 @@
 
 			<div class="grid items-stretch gap-5 lg:grid-cols-3">
 				<div
-					class="flex flex-col rounded-2xl border border-gray-200/90 bg-white p-5 shadow-[0_6px_18px_rgba(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(15,23,42,0.1)]"
+					class="flex flex-col rounded-2xl border border-gray-200/90 bg-white p-6 shadow-[0_6px_18px_rgba(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(15,23,42,0.1)]"
 				>
+					<div class="mb-2 flex h-7 items-center justify-center" aria-hidden="true"></div>
 					<h3 class="mb-1 text-lg font-semibold tracking-tight text-gray-900">Free</h3>
-					<p class="mb-1 text-sm font-medium text-gray-500">Try Hizli</p>
+					<p class="mb-3 min-h-5 text-sm font-medium text-gray-500">Try Hizli</p>
 					<p class="mb-4 text-2xl font-medium tracking-tight text-gray-900">
 						$0 <span class="text-sm font-normal text-gray-500">forever</span>
 					</p>
@@ -625,22 +626,22 @@
 					<div class="mt-auto pt-4">
 						<a
 							href="/auth/signup"
-							class="inline-flex w-full items-center justify-center rounded-lg px-5 py-2.5 font-semibold text-white transition hover:opacity-90 hover:shadow-[0_8px_16px_rgba(0,176,80,0.24)]"
+							class="inline-flex min-h-11 w-full items-center justify-center rounded-lg px-5 py-2.5 font-semibold text-white transition hover:opacity-90 hover:shadow-[0_8px_16px_rgba(0,176,80,0.24)]"
 							style="background-color: #00B050;"
 						>
 							Start free
 						</a>
-						<p class="mt-4 text-sm text-gray-500 italic">
+						<p class="mt-3 min-h-10 text-sm leading-5 text-gray-500 italic">
 							Ready for more? Upgrade anytime. You only pay after your documents are approved.
 						</p>
 					</div>
 				</div>
 
 				<div
-					class="relative flex flex-col rounded-2xl border bg-white p-5 shadow-[0_14px_34px_rgba(0,176,80,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(0,176,80,0.22)] lg:-my-2"
+					class="flex flex-col rounded-2xl border bg-white p-6 shadow-[0_14px_34px_rgba(0,176,80,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(0,176,80,0.22)]"
 					style="border-color: rgba(0, 176, 80, 0.3);"
 				>
-					<div class="absolute -top-2 left-1/2 -translate-x-1/2">
+					<div class="mb-2 flex h-7 items-center justify-center">
 						<span
 							class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium tracking-wide uppercase"
 							style="background-color: #ffffff; color: #00B050; border-color: rgba(0, 176, 80, 0.35);"
@@ -649,6 +650,7 @@
 						</span>
 					</div>
 					<h3 class="mb-1 text-lg font-semibold tracking-tight text-gray-900">Student Plan ⭐</h3>
+					<p class="mb-3 min-h-5 text-sm font-medium text-gray-500">For students</p>
 					<p class="mb-4 text-2xl font-medium tracking-tight text-gray-900">
 						$25 <span class="text-sm font-normal text-gray-500">/year</span>
 					</p>
@@ -683,22 +685,28 @@
 								<span>Verified badge on your profile</span>
 							</li>
 						</ul>
-						<p class="mt-4 text-sm text-gray-500 italic">Less than $2.10/month</p>
 					</div>
-					<button
-						type="button"
-						on:click={() => handlePaidPlanGetStarted('student')}
-						class="mt-auto inline-flex w-full items-center justify-center rounded-lg px-5 py-2.5 font-semibold text-white transition hover:opacity-90 hover:shadow-[0_8px_16px_rgba(0,176,80,0.24)]"
-						style="background-color: #00B050;"
-					>
-						Get started
-					</button>
+					<div class="mt-auto pt-4">
+						<button
+							type="button"
+							on:click={() => handlePaidPlanGetStarted('student')}
+							class="inline-flex min-h-11 w-full items-center justify-center rounded-lg px-5 py-2.5 font-semibold text-white transition hover:opacity-90 hover:shadow-[0_8px_16px_rgba(0,176,80,0.24)]"
+							style="background-color: #00B050;"
+						>
+							Get started
+						</button>
+						<p class="mt-3 min-h-10 text-sm leading-5 text-gray-500 italic">
+							Less than $2.10/month
+						</p>
+					</div>
 				</div>
 
 				<div
-					class="flex flex-col rounded-2xl border border-gray-200/90 bg-white p-5 shadow-[0_6px_18px_rgba(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(15,23,42,0.1)]"
+					class="flex flex-col rounded-2xl border border-gray-200/90 bg-white p-6 shadow-[0_6px_18px_rgba(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(15,23,42,0.1)]"
 				>
+					<div class="mb-2 flex h-7 items-center justify-center" aria-hidden="true"></div>
 					<h3 class="mb-1 text-lg font-semibold tracking-tight text-gray-900">Standard Plan</h3>
+					<p class="mb-3 min-h-5 text-sm font-medium text-gray-500">For non-student members</p>
 					<p class="mb-4 text-2xl font-medium tracking-tight text-gray-900">
 						$35 <span class="text-sm font-normal text-gray-500">/year</span>
 					</p>
@@ -713,16 +721,18 @@
 								<span>For non-student members</span>
 							</li>
 						</ul>
-						<p class="mt-4 text-sm text-gray-500 italic">Less than $3/month</p>
 					</div>
-					<button
-						type="button"
-						on:click={() => handlePaidPlanGetStarted('standard')}
-						class="mt-auto inline-flex w-full items-center justify-center rounded-lg px-5 py-2.5 font-semibold text-white transition hover:opacity-90 hover:shadow-[0_8px_16px_rgba(0,176,80,0.24)]"
-						style="background-color: #00B050;"
-					>
-						Get started
-					</button>
+					<div class="mt-auto pt-4">
+						<button
+							type="button"
+							on:click={() => handlePaidPlanGetStarted('standard')}
+							class="inline-flex min-h-11 w-full items-center justify-center rounded-lg px-5 py-2.5 font-semibold text-white transition hover:opacity-90 hover:shadow-[0_8px_16px_rgba(0,176,80,0.24)]"
+							style="background-color: #00B050;"
+						>
+							Get started
+						</button>
+						<p class="mt-3 min-h-10 text-sm leading-5 text-gray-500 italic">Less than $3/month</p>
+					</div>
 				</div>
 			</div>
 		</div>
