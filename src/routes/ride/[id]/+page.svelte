@@ -5,6 +5,7 @@
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
 	import { supabase } from '$lib/supabaseClient';
+	import VerifiedReportNotice from '$lib/components/VerifiedReportNotice.svelte';
 	import {
 		resolveMemberStatus,
 		canUseVerifiedFeatures,
@@ -300,7 +301,7 @@ onMount(async () => {
 	}
 
 	async function submitRideReport() {
-		if (!ride) return;
+		if (!ride || !canUseVerifiedFeatures(currentMemberStatus)) return;
 
 		reportMessage = '';
 		reportError = '';
@@ -335,6 +336,13 @@ onMount(async () => {
 
 			const payload = await response.json();
 			if (!response.ok) {
+				if (response.status === 403) {
+					currentMemberStatus = 'free';
+					reportError = '';
+					reportMessage = '';
+					return;
+				}
+
 				reportError = payload?.error || 'Unable to send report right now.';
 				return;
 			}
@@ -498,33 +506,39 @@ onMount(async () => {
 				{/if}
 
 				{#if currentUser && currentUser.id !== ride.driver_id}
-					<details class="mt-8 rounded-lg border border-gray-200 bg-gray-50 p-4">
-						<summary class="cursor-pointer text-sm font-medium text-gray-600 hover:text-gray-900">
-							Want to report this ride?
-						</summary>
-						<p class="mt-3 text-xs text-gray-500">Your report is confidential and only visible to admins.</p>
-						<textarea
-							bind:value={reportDescription}
-							rows="3"
-							maxlength="2000"
-							placeholder="Describe the issue with this ride..."
-							class="mt-3 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-500"
-						></textarea>
-						{#if reportError}
-							<p class="mt-2 text-xs text-red-700">{reportError}</p>
-						{/if}
-						{#if reportMessage}
-							<p class="mt-2 text-xs text-green-700">{reportMessage}</p>
-						{/if}
-						<button
-							type="button"
-							disabled={reportingRide}
-							on:click={submitRideReport}
-							class="mt-3 inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-60"
-						>
-							{reportingRide ? 'Sending...' : 'Send report'}
-						</button>
-					</details>
+					{#if canUseVerifiedFeatures(currentMemberStatus)}
+						<details class="mt-8 rounded-lg border border-gray-200 bg-gray-50 p-4">
+							<summary class="cursor-pointer text-sm font-medium text-gray-600 hover:text-gray-900">
+								Want to report this ride?
+							</summary>
+							<p class="mt-3 text-xs text-gray-500">Your report is confidential and only visible to admins.</p>
+							<textarea
+								bind:value={reportDescription}
+								rows="3"
+								maxlength="2000"
+								placeholder="Describe the issue with this ride..."
+								class="mt-3 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-500"
+							></textarea>
+							{#if reportError}
+								<p class="mt-2 text-xs text-red-700">{reportError}</p>
+							{/if}
+							{#if reportMessage}
+								<p class="mt-2 text-xs text-green-700">{reportMessage}</p>
+							{/if}
+							<button
+								type="button"
+								disabled={reportingRide}
+								on:click={submitRideReport}
+								class="mt-3 inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-60"
+							>
+								{reportingRide ? 'Sending...' : 'Send report'}
+							</button>
+						</details>
+					{:else}
+						<div class="mt-8 rounded-lg border border-gray-200 bg-gray-50 p-4">
+							<VerifiedReportNotice />
+						</div>
+					{/if}
 				{/if}
 			</div>
 		</div>

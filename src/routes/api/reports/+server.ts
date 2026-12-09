@@ -2,6 +2,11 @@ import { json, type RequestHandler } from '@sveltejs/kit';
 import { createClient } from '@supabase/supabase-js';
 import { env } from '$env/dynamic/private';
 import { sendAdminTaskAlertEmail } from '$lib/email';
+import {
+	canUseVerifiedFeatures,
+	resolveMemberStatus,
+	VERIFIED_ONLY_MESSAGE
+} from '$lib/membershipAccess';
 
 const supabaseUrl = import.meta.env.VITE_PUBLIC_SUPABASE_URL || '';
 const supabaseKey = import.meta.env.VITE_PUBLIC_SUPABASE_ANON_KEY || '';
@@ -45,6 +50,28 @@ export const POST: RequestHandler = async ({ request }) => {
 
 	if (userError || !user) {
 		return json({ error: 'Unauthorized' }, { status: 401 });
+	}
+
+	const { data: requesterProfile, error: requesterProfileError } = await adminClient
+		.from('profiles')
+		.select('status, is_verified, membership_paid, membership_expires_at')
+		.eq('id', user.id)
+		.maybeSingle();
+
+	if (requesterProfileError) {
+		console.error('[REPORTS_POST] Requester membership lookup error:', requesterProfileError);
+		return json({ error: 'Unable to verify membership before reporting.' }, { status: 500 });
+	}
+
+	const requesterStatus = resolveMemberStatus({
+		status: requesterProfile?.status,
+		isVerified: requesterProfile?.is_verified,
+		membershipPaid: requesterProfile?.membership_paid,
+		membershipExpiresAt: requesterProfile?.membership_expires_at
+	});
+
+	if (!canUseVerifiedFeatures(requesterStatus)) {
+		return json({ error: VERIFIED_ONLY_MESSAGE }, { status: 403 });
 	}
 
 	const body = (await request.json()) as ReportPayload;

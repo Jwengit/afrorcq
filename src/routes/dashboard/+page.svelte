@@ -4,6 +4,7 @@
 	import { resolve } from '$app/paths';
 	import ReviewForm from '$lib/components/ReviewForm.svelte';
 	import ReviewsSection from '$lib/components/ReviewsSection.svelte';
+	import VerifiedReportNotice from '$lib/components/VerifiedReportNotice.svelte';
 	import { onDestroy, onMount, tick } from 'svelte';
 	import { supabase } from '$lib/supabaseClient';
 	import {
@@ -1494,7 +1495,7 @@
 	}
 
 	function submitReport(targetType: 'user' | 'ride', targetId: string) {
-		if (!targetId) return;
+		if (!targetId || !canUseVerifiedFeatures(memberStatus)) return;
 		reportActionMessage = '';
 		reportActionError = '';
 		reportModalTargetType = targetType;
@@ -1555,6 +1556,13 @@
 					: 'Report submitted. Our admin team will review it.';
 				showReportModal = false;
 				notifyAdminReportsUpdated();
+				return;
+			}
+
+			if (response.status === 403) {
+				memberStatus = 'free';
+				reportActionError = '';
+				showReportModal = false;
 				return;
 			}
 
@@ -2149,14 +2157,18 @@
 										</button>
 									{/if}
 									{#if request.passenger_id && request.passenger_id !== currentUser?.id}
-										<button
-											type="button"
-											on:click={() => submitReport('user', request.passenger_id)}
-											disabled={reportingTargetId === `user:${request.passenger_id}`}
-											class="px-3 py-2 rounded-md border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50 disabled:opacity-60"
-										>
-											{reportingTargetId === `user:${request.passenger_id}` ? 'Sending...' : 'Report user'}
-										</button>
+										{#if canUseVerifiedFeatures(memberStatus)}
+											<button
+												type="button"
+												on:click={() => submitReport('user', request.passenger_id)}
+												disabled={reportingTargetId === `user:${request.passenger_id}`}
+												class="px-3 py-2 rounded-md border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50 disabled:opacity-60"
+											>
+												{reportingTargetId === `user:${request.passenger_id}` ? 'Sending...' : 'Report user'}
+											</button>
+										{:else}
+											<VerifiedReportNotice />
+										{/if}
 									{/if}
 									<button
 										type="button"
@@ -2256,25 +2268,31 @@
 										{openReviewFormId === `active-booking:${booking.id}` ? 'Hide review form' : 'Leave a review'}
 									</button>
 								{/if}
-								{#if booking.ride.driver_id && booking.ride.driver_id !== currentUser?.id}
-									<button
-										type="button"
-										on:click={() => submitReport('user', booking.ride.driver_id)}
-										disabled={reportingTargetId === `user:${booking.ride.driver_id}`}
-										class="px-3 py-2 rounded-md border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50 disabled:opacity-60"
-									>
-										{reportingTargetId === `user:${booking.ride.driver_id}` ? 'Sending...' : 'Report user'}
-									</button>
-								{/if}
-								{#if booking.ride_id}
-									<button
-										type="button"
-										on:click={() => submitReport('ride', booking.ride_id)}
-										disabled={reportingTargetId === `ride:${booking.ride_id}`}
-										class="px-3 py-2 rounded-md border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50 disabled:opacity-60"
-									>
-										{reportingTargetId === `ride:${booking.ride_id}` ? 'Sending...' : 'Report ride'}
-									</button>
+								{#if booking.ride_id || (booking.ride.driver_id && booking.ride.driver_id !== currentUser?.id)}
+									{#if canUseVerifiedFeatures(memberStatus)}
+										{#if booking.ride.driver_id && booking.ride.driver_id !== currentUser?.id}
+											<button
+												type="button"
+												on:click={() => submitReport('user', booking.ride.driver_id)}
+												disabled={reportingTargetId === `user:${booking.ride.driver_id}`}
+												class="px-3 py-2 rounded-md border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50 disabled:opacity-60"
+											>
+												{reportingTargetId === `user:${booking.ride.driver_id}` ? 'Sending...' : 'Report user'}
+											</button>
+										{/if}
+										{#if booking.ride_id}
+											<button
+												type="button"
+												on:click={() => submitReport('ride', booking.ride_id)}
+												disabled={reportingTargetId === `ride:${booking.ride_id}`}
+												class="px-3 py-2 rounded-md border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50 disabled:opacity-60"
+											>
+												{reportingTargetId === `ride:${booking.ride_id}` ? 'Sending...' : 'Report ride'}
+											</button>
+										{/if}
+									{:else}
+										<VerifiedReportNotice />
+									{/if}
 								{/if}
 								{#if booking.ride_id}
 									<button
@@ -2387,14 +2405,18 @@
 												</button>
 											{/if}
 											{#if request.passenger_id && request.passenger_id !== currentUser?.id}
-												<button
-													type="button"
-													on:click={() => submitReport('user', request.passenger_id)}
-													disabled={reportingTargetId === `user:${request.passenger_id}`}
-													class="px-3 py-1.5 rounded-md border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50 disabled:opacity-60"
-												>
-													{reportingTargetId === `user:${request.passenger_id}` ? 'Sending...' : 'Report user'}
-												</button>
+												{#if canUseVerifiedFeatures(memberStatus)}
+													<button
+														type="button"
+														on:click={() => submitReport('user', request.passenger_id)}
+														disabled={reportingTargetId === `user:${request.passenger_id}`}
+														class="px-3 py-1.5 rounded-md border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50 disabled:opacity-60"
+													>
+														{reportingTargetId === `user:${request.passenger_id}` ? 'Sending...' : 'Report user'}
+													</button>
+												{:else}
+													<VerifiedReportNotice />
+												{/if}
 											{/if}
 										</div>
 										{#if request.status === 'Confirmed' && canUseVerifiedFeatures(memberStatus) && openReviewFormId === `request:${request.id}`}
@@ -2455,25 +2477,31 @@
 													{openReviewFormId === `booking:${booking.id}` ? 'Hide review form' : 'Leave a review'}
 												</button>
 											{/if}
-											{#if booking.ride.driver_id && booking.ride.driver_id !== currentUser?.id}
-												<button
-													type="button"
-													on:click={() => submitReport('user', booking.ride.driver_id)}
-													disabled={reportingTargetId === `user:${booking.ride.driver_id}`}
-													class="px-3 py-1.5 rounded-md border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50 disabled:opacity-60"
-												>
-													{reportingTargetId === `user:${booking.ride.driver_id}` ? 'Sending...' : 'Report user'}
-												</button>
-											{/if}
-											{#if booking.ride_id}
-												<button
-													type="button"
-													on:click={() => submitReport('ride', booking.ride_id)}
-													disabled={reportingTargetId === `ride:${booking.ride_id}`}
-													class="px-3 py-1.5 rounded-md border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50 disabled:opacity-60"
-												>
-													{reportingTargetId === `ride:${booking.ride_id}` ? 'Sending...' : 'Report ride'}
-												</button>
+											{#if booking.ride_id || (booking.ride.driver_id && booking.ride.driver_id !== currentUser?.id)}
+												{#if canUseVerifiedFeatures(memberStatus)}
+													{#if booking.ride.driver_id && booking.ride.driver_id !== currentUser?.id}
+														<button
+															type="button"
+															on:click={() => submitReport('user', booking.ride.driver_id)}
+															disabled={reportingTargetId === `user:${booking.ride.driver_id}`}
+															class="px-3 py-1.5 rounded-md border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50 disabled:opacity-60"
+														>
+															{reportingTargetId === `user:${booking.ride.driver_id}` ? 'Sending...' : 'Report user'}
+														</button>
+													{/if}
+													{#if booking.ride_id}
+														<button
+															type="button"
+															on:click={() => submitReport('ride', booking.ride_id)}
+															disabled={reportingTargetId === `ride:${booking.ride_id}`}
+															class="px-3 py-1.5 rounded-md border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50 disabled:opacity-60"
+														>
+															{reportingTargetId === `ride:${booking.ride_id}` ? 'Sending...' : 'Report ride'}
+														</button>
+													{/if}
+												{:else}
+													<VerifiedReportNotice />
+												{/if}
 											{/if}
 										</div>
 										{#if booking.status === 'Confirmed' && booking.ride.driver_id && canUseVerifiedFeatures(memberStatus) && openReviewFormId === `booking:${booking.id}`}

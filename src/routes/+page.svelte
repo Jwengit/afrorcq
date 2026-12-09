@@ -518,6 +518,7 @@
 					class="flex flex-col rounded-2xl border border-gray-200/90 bg-white p-5 shadow-[0_6px_18px_rgba(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(15,23,42,0.1)]"
 				>
 					<h3 class="mb-1 text-lg font-semibold tracking-tight text-gray-900">Free</h3>
+					<p class="mb-1 text-sm font-medium text-gray-500">Try Hizli</p>
 					<p class="mb-4 text-2xl font-medium tracking-tight text-gray-900">
 						$0 <span class="text-sm font-normal text-gray-500">forever</span>
 					</p>
@@ -525,29 +526,113 @@
 						<ul class="space-y-2.5 text-sm text-gray-700">
 							<li class="flex items-start gap-2">
 								<span class="leading-6 font-semibold" style="color: #00B050;">&#10003;</span>
-								<span>Search and post rides</span>
+								<span>Search rides on your route</span>
 							</li>
 							<li class="flex items-start gap-2">
-								<span class="leading-6 font-semibold" style="color: #FF6B6B;">&#10007;</span>
-								<span>No access to verified members</span>
+								<span class="leading-6 font-semibold" style="color: #00B050;">&#10003;</span>
+								<span>See rides from verified drivers</span>
 							</li>
 							<li class="flex items-start gap-2">
-								<span class="leading-6 font-semibold" style="color: #FF6B6B;">&#10007;</span>
-								<span>No reviews visible</span>
+								<span class="leading-6 font-semibold" style="color: #00B050;">&#10003;</span>
+								<span>Publish your own ride (shown as unverified)</span>
 							</li>
 							<li class="flex items-start gap-2">
-								<span class="leading-6 font-semibold" style="color: #FF6B6B;">&#10007;</span>
-								<span>No Girls Only rides</span>
+								<span class="leading-6 font-semibold" style="color: #00B050;">&#10003;</span>
+								<span>Book rides from other free members</span>
 							</li>
-							<li class="flex items-start gap-2">
-								<span class="leading-6 font-semibold" style="color: #FF6B6B;">&#10007;</span>
-								<span>No support if something goes wrong</span>
+							<li class="flex items-start gap-2 text-gray-500">
+								<svg
+									class="mt-1 h-4 w-4 shrink-0 text-gray-400"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<rect x="4" y="11" width="16" height="10" rx="2" />
+									<path d="M8 11V7a4 4 0 0 1 8 0v4" />
+								</svg>
+								<span>Book verified rides</span>
 							</li>
-							<li class="flex items-start gap-2">
-								<span class="leading-6 font-semibold" style="color: #FF6B6B;">&#10007;</span>
-								<span>You don't know who's in that car</span>
+							<li class="flex items-start gap-2 text-gray-500">
+								<svg
+									class="mt-1 h-4 w-4 shrink-0 text-gray-400"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<rect x="4" y="11" width="16" height="10" rx="2" />
+									<path d="M8 11V7a4 4 0 0 1 8 0v4" />
+								</svg>
+								<span>Read reviews from past riders</span>
+							</li>
+							<li class="flex items-start gap-2 text-gray-500">
+								<svg
+									class="mt-1 h-4 w-4 shrink-0 text-gray-400"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<rect x="4" y="11" width="16" height="10" rx="2" />
+									<path d="M8 11V7a4 4 0 0 1 8 0v4" />
+								</svg>
+								<span>Girls Only rides</span>
+							</li>
+							<li class="flex items-start gap-2 text-gray-500">
+								<svg
+									class="mt-1 h-4 w-4 shrink-0 text-gray-400"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<rect x="4" y="11" width="16" height="10" rx="2" />
+									<path d="M8 11V7a4 4 0 0 1 8 0v4" />
+								</svg>
+								<span>Report issues, bad actors removed</span>
+							</li>
+							<li class="flex items-start gap-2 text-gray-500">
+								<svg
+									class="mt-1 h-4 w-4 shrink-0 text-gray-400"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<rect x="4" y="11" width="16" height="10" rx="2" />
+									<path d="M8 11V7a4 4 0 0 1 8 0v4" />
+								</svg>
+								<span>Verified badge on your profile</span>
 							</li>
 						</ul>
+					</div>
+					<div class="mt-auto pt-4">
+						<a
+							href="/auth/signup"
+							class="inline-flex w-full items-center justify-center rounded-lg px-5 py-2.5 font-semibold text-white transition hover:opacity-90 hover:shadow-[0_8px_16px_rgba(0,176,80,0.24)]"
+							style="background-color: #00B050;"
+						>
+							Start free
+						</a>
+						<p class="mt-4 text-sm text-gray-500 italic">
+							Ready for more? Upgrade anytime. You only pay after your documents are approved.
+						</p>
 					</div>
 				</div>
 
